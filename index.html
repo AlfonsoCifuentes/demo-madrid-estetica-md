@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Estética — Centro de Belleza · Retiro, Madrid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #1A1A1A;
+    --gold: #C9A84C;
+    --gold-light: #D4B870;
+    --cream: #FAF8F5;
+    --warm: #F0EBE3;
+    --white: #FFFFFF;
+    --gray: #888877;
+    --border: #E8E2D8;
+    --dark-gray: #444;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; color: var(--black); background: var(--cream); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.96); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 72px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.4rem; letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-tagline { font-size: 0.65rem; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-top: -2px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent; color: var(--gold); border: 1px solid var(--gold);
+    padding: 0.5rem 1.3rem; font-family: 'Lato', sans-serif; font-weight: 700;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 72px; overflow: hidden;
+  }
+  .hero-left {
+    padding: 100px 5% 80px 8%;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-left::after {
+    content: 'MD'; position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif; font-size: 18rem; font-weight: 700;
+    color: rgba(201,168,76,0.04); line-height: 1; pointer-events: none; user-select: none;
+    z-index: 0;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;
+  }
+  .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+  .hero-eyebrow span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .hero-left h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4vw, 3.6rem);
+    color: var(--white); line-height: 1.15; font-weight: 600; margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-left h1 em { color: var(--gold); font-style: italic; }
+  .hero-left p { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300; max-width: 420px; position: relative; z-index: 1; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-gold {
+    background: var(--gold); color: var(--black); padding: 0.95rem 2.2rem;
+    font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.85rem;
+    border: none; cursor: pointer; transition: background 0.25s, transform 0.2s;
+    text-decoration: none; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline-gold {
+    background: transparent; color: var(--gold); padding: 0.95rem 2.2rem;
+    border: 1px solid rgba(201,168,76,0.5); font-family: 'Lato', sans-serif;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .btn-outline-gold:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+  .hero-right {
+    background: var(--cream); display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0; overflow: hidden; position: relative;
+  }
+  .before-after-container {
+    flex: 1; display: flex; position: relative; overflow: hidden;
+  }
+  .ba-panel {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; padding: 3rem 2rem; position: relative;
+  }
+  .ba-panel-before { background: #2A2A2A; }
+  .ba-panel-after { background: var(--cream); }
+  .ba-label {
+    position: absolute; top: 1.5rem; left: 1.5rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+  }
+  .ba-label-before { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
+  .ba-label-after { background: rgba(201,168,76,0.2); color: var(--gold); }
+  .ba-icon { text-align: center; }
+  .ba-icon svg { width: 80px; height: 80px; }
+  .ba-icon p { font-family: 'Playfair Display', serif; font-size: 0.85rem; margin-top: 0.8rem; }
+  .ba-panel-before .ba-icon p { color: rgba(255,255,255,0.4); font-style: italic; }
+  .ba-panel-after .ba-icon p { color: var(--gray); }
+  .divider-arrow {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 40px; height: 40px; background: var(--gold);
+    display: flex; align-items: center; justify-content: center; z-index: 2;
+  }
+  .divider-arrow svg { width: 18px; height: 18px; stroke: var(--black); fill: none; stroke-width: 2; }
+  .hero-card-bottom {
+    background: var(--black); padding: 1.5rem 2rem;
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  }
+  .hero-stat-item { text-align: center; }
+  .hero-stat-item strong { font-family: 'Playfair Display', serif; display: block; font-size: 1.6rem; color: var(--gold); }
+  .hero-stat-item span { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SERVICES */
+  section { padding: 100px 6%; }
+  .section-eyebrow { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .section-eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--black); line-height: 1.2; font-weight: 600; margin-bottom: 1rem; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub { font-size: 0.95rem; color: var(--gray); line-height: 1.8; max-width: 520px; font-weight: 300; }
+
+  .services { background: var(--white); }
+  .services-layout { display: grid; grid-template-columns: 300px 1fr; gap: 5rem; align-items: start; }
+  .services-sidebar { position: sticky; top: 100px; }
+  .services-sidebar .section-sub { margin-top: 1rem; }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--border); }
+  .service-card {
+    background: var(--cream); padding: 2.2rem;
+    transition: background 0.25s;
+  }
+  .service-card:hover { background: var(--warm); }
+  .service-number { font-family: 'Playfair Display', serif; font-size: 0.75rem; color: var(--gold); font-weight: 400; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--black); font-weight: 600; margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; font-weight: 300; }
+
+  /* GALLERY */
+  .gallery { background: var(--black); padding: 80px 6%; }
+  .gallery-header { text-align: center; margin-bottom: 3rem; }
+  .gallery-header .section-title { color: var(--white); }
+  .gallery-header .section-sub { margin: 0 auto; color: rgba(255,255,255,0.5); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 200px); gap: 2px; }
+  .gallery-item { background: #2A2A2A; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: opacity 0.3s; cursor: pointer; }
+  .gallery-item:hover { opacity: 0.8; }
+  .gallery-item svg { width: 40px; height: 40px; stroke: rgba(201,168,76,0.3); fill: none; stroke-width: 1; }
+  .gallery-item:first-child { grid-row: span 2; }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { position: relative; }
+  .about-quote-box {
+    background: var(--black); padding: 3rem; position: relative;
+  }
+  .about-quote-box::before {
+    content: '"'; position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif; font-size: 6rem; color: var(--gold); line-height: 1; opacity: 0.4;
+  }
+  .about-quote-box p { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+  .about-quote-author { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+  .about-accolades { display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .accolade { text-align: center; flex: 1; min-width: 80px; }
+  .accolade strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold); font-weight: 600; }
+  .accolade span { font-size: 0.72rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+  .about-content .section-sub { margin-top: 1rem; margin-bottom: 2rem; }
+  .about-content p { font-size: 0.93rem; color: var(--dark-gray); line-height: 1.8; font-weight: 300; margin-bottom: 1rem; }
+  .about-perks { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .perk { display: flex; align-items: center; gap: 0.8rem; font-size: 0.88rem; color: var(--black); font-weight: 700; }
+  .perk svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--warm); }
+  .testimonials-header { text-align: center; margin-bottom: 3rem; }
+  .testimonials-header .section-sub { margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; background: var(--border); }
+  .t-card { background: var(--white); padding: 2.2rem; }
+  .t-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .t-stars svg { width: 14px; height: 14px; fill: var(--gold); }
+  .t-card p { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--black); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+  .t-name { font-size: 0.82rem; font-weight: 700; color: var(--black); }
+  .t-treatment { font-size: 0.75rem; color: var(--gray); font-weight: 300; }
+
+  /* BOOKING */
+  .booking { background: var(--black); }
+  .booking-inner { max-width: 800px; margin: 0 auto; }
+  .booking-header { text-align: center; margin-bottom: 3rem; }
+  .booking-header .section-title { color: var(--white); }
+  .booking-header p { color: rgba(255,255,255,0.5); font-size: 0.95rem; font-weight: 300; max-width: 480px; margin: 0.8rem auto 0; }
+  .booking-form { background: var(--cream); padding: 3rem; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--black); font-weight: 600; margin-bottom: 2rem; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-bottom: 2px solid var(--border);
+    font-family: 'Lato', sans-serif; font-size: 0.92rem; color: var(--black);
+    background: transparent; outline: none; transition: border-color 0.2s; appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-bottom-color: var(--gold); }
+  .form-group textarea { height: 90px; resize: vertical; }
+  .booking-submit {
+    background: var(--gold); color: var(--black); border: none;
+    padding: 1rem 2.5rem; font-family: 'Lato', sans-serif; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.25s; width: 100%;
+  }
+  .booking-submit:hover { background: var(--gold-light); }
+  .booking-note { text-align: center; margin-top: 1rem; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: #111; color: rgba(255,255,255,0.4);
+    padding: 2.5rem 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.2rem; }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.8rem; text-align: center; line-height: 1.7; }
+  .footer-links { font-size: 0.8rem; text-align: right; }
+  .footer-links a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .services-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .services-sidebar { position: static; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo"><span>MD</span> Estética</div>
+    <div class="nav-tagline">Centro de belleza avanzada · Retiro, Madrid</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#tratamientos">Tratamientos</a></li>
+    <li><a href="#galeria">Antes/Después</a></li>
+    <li><a href="#nosotros">Nosotras</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+  <a href="#reservar" class="nav-cta">Reservar cita</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Estética avanzada · Barrio de Retiro</span>
+    </div>
+    <h1>Estética que <em>transforma</em>.<br>Resultados que hablan.</h1>
+    <p>Tratamientos faciales y corporales de alta precisión con tecnología médica no invasiva. Tu bienestar y tu imagen, en las mejores manos del barrio de Retiro.</p>
+    <div class="hero-actions">
+      <a href="#reservar" class="btn-gold">Reservar cita</a>
+      <a href="#tratamientos" class="btn-outline-gold">Ver tratamientos</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="before-after-container">
+      <div class="ba-panel ba-panel-before">
+        <div class="ba-label ba-label-before">Antes</div>
+        <div class="ba-icon">
+          <svg viewBox="0 0 80 80" stroke="rgba(255,255,255,0.25)" fill="none" stroke-width="1"><circle cx="40" cy="30" r="18"/><path d="M15 75 Q40 55 65 75"/></svg>
+          <p>Sin tratamiento</p>
+        </div>
+      </div>
+      <div class="divider-arrow">
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+      <div class="ba-panel ba-panel-after">
+        <div class="ba-label ba-label-after">Después</div>
+        <div class="ba-icon">
+          <svg viewBox="0 0 80 80" stroke="rgba(201,168,76,0.5)" fill="none" stroke-width="1"><circle cx="40" cy="30" r="18"/><path d="M15 75 Q40 55 65 75"/><circle cx="40" cy="30" r="22" stroke-dasharray="4 3" opacity="0.5"/></svg>
+          <p>Resultado visible</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card-bottom">
+      <div class="hero-stat-item"><strong>+1.400</strong><span>clientas satisfechas</span></div>
+      <div class="hero-stat-item"><strong>8+</strong><span>años en Retiro</span></div>
+      <div class="hero-stat-item"><strong>4,9</strong><span>valoración media</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="tratamientos">
+  <div class="services-layout">
+    <div class="services-sidebar">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <div class="section-label">Tratamientos</div>
+      </div>
+      <h2 class="section-title">Resultados <em>reales</em>, no solo promesas</h2>
+      <p class="section-sub">Cada tratamiento está diseñado con protocolos clínicos avalados. Sin efectos secundarios, sin tiempo de recuperación, con resultados progresivos y duraderos.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">— 01</div>
+        <h3>Hidratación Profunda Facial</h3>
+        <p>Protocolo de hidratación intensiva con ácido hialurónico puro. Efecto lifting inmediato y mejora visible de la textura.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">— 02</div>
+        <h3>Radiofrecuencia Facial y Corporal</h3>
+        <p>Reafirmación sin cirugía. La radiofrecuencia estimula el colágeno para tensar la piel de forma progresiva y duradera.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">— 03</div>
+        <h3>Depilación Láser Diodo</h3>
+        <p>Tecnología de diodo 808nm para eliminación definitiva del vello. Apta para todos los fototónicos, incluida piel oscura.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">— 04</div>
+        <h3>Tratamiento Anticelulítico</h3>
+        <p>Combinación de presoterapia, cavitación y drenaje linfático para eliminar la celulitis y mejorar la circulación.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">— 05</div>
+        <h3>Microblading y Diseño de Cejas</h3>
+        <p>Cejas perfectas con efecto pelo a pelo. Técnica semipermanente que dura hasta 18 meses. Estudio de morfología incluido.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">— 06</div>
+        <h3>Masaje Reductor y Remodelador</h3>
+        <p>Técnica manual especializada para definir la silueta y reducir volumen localizado. Sesiones de 60 y 90 minutos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="gallery-header">
+    <div class="section-eyebrow" style="justify-content:center">
+      <div class="section-eyebrow-line"></div>
+      <div class="section-label">Antes / Después</div>
+    </div>
+    <h2 class="section-title" style="color:var(--white)">Resultados que se ven</h2>
+    <p class="section-sub" style="margin:0.5rem auto 0; color:rgba(255,255,255,0.5)">Galería real de tratamientos realizados en MD Estética. Sin filtros, sin edición.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </div>
+    <div class="gallery-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+    <div class="gallery-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+    <div class="gallery-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+    <div class="gallery-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-quote-box">
+        <p>"La estética no es vanidad. Es la forma en que el cuerpo comunica cómo se siente por dentro."</p>
+        <div class="about-quote-author">— Equipo MD Estética</div>
+      </div>
+      <div class="about-accolades">
+        <div class="accolade"><strong>+1.400</strong><span>clientas</span></div>
+        <div class="accolade"><strong>8+</strong><span>años activa</span></div>
+        <div class="accolade"><strong>15+</strong><span>tratamientos</span></div>
+        <div class="accolade"><strong>4,9</strong><span>Google</span></div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <div class="section-label">Sobre nosotras</div>
+      </div>
+      <h2 class="section-title">Especialistas en <em>resultados visibles</em></h2>
+      <p>MD Estética nació en el corazón del barrio de Retiro con una filosofía clara: combinar tecnología de cabina médica con un trato cercano y personalizado que las grandes clínicas no pueden ofrecer.</p>
+      <p>Nuestro equipo está formado por esteticistas médicas certificadas con formación continua en las últimas técnicas faciales y corporales. Sin compromiso, sin presión — solo resultados honestos.</p>
+      <p>Actualmente operamos vía Treatwell y Google Maps, pero creemos que nuestras clientas merecen reservar directamente con nosotras, sin intermediarios.</p>
+      <div class="about-perks">
+        <div class="perk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Equipos médicos certificados (CE/FDA)</div>
+        <div class="perk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Diagnóstico de piel gratuito en primera visita</div>
+        <div class="perk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Reserva directa sin comisión de plataformas</div>
+        <div class="perk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Protocolos personalizados — sin soluciones genéricas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div class="section-eyebrow" style="justify-content:center">
+      <div class="section-eyebrow-line"></div>
+      <div class="section-label">Opiniones</div>
+    </div>
+    <h2 class="section-title">Lo que dicen nuestras clientas</h2>
+    <p class="section-sub">Opiniones reales de Google y Treatwell. Sin filtros.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="t-card">
+      <div class="t-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p>"Llevo 2 años viniendo a MD Estética y los resultados del tratamiento de radiofrecuencia han sido increíbles. La piel de la cara ha mejorado muchísimo y el equipo es muy profesional."</p>
+      <div class="t-name">Lucía B.</div>
+      <div class="t-treatment">Radiofrecuencia facial · Retiro</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p>"El microblading quedó perfecto, natural y sin dolor. Voy a cumplir un año y sigue impecable. Gracias por el profesionalismo y la paciencia en el diseño previo."</p>
+      <div class="t-name">Beatriz M.</div>
+      <div class="t-treatment">Microblading · Ibiza</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p>"La depilación láser ha sido de 10. En 6 sesiones, resultado prácticamente definitivo. Sin irritación y con trato excelente en todas las visitas. Totalmente recomendable."</p>
+      <div class="t-name">Sandra V.</div>
+      <div class="t-treatment">Depilación láser · Lavapiés</div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="reservar">
+  <div class="booking-inner">
+    <div class="booking-header">
+      <div class="section-eyebrow" style="justify-content:center">
+        <div class="section-eyebrow-line"></div>
+        <div class="section-label">Reserva directa</div>
+      </div>
+      <h2 class="section-title" style="color:var(--white)">Tu cita, sin intermediarios</h2>
+      <p>Reserva directamente con nosotras. Sin comisiones de plataformas, con atención personalizada desde el primer mensaje.</p>
+    </div>
+    <div class="booking-form">
+      <div class="form-title">Solicitar cita — Primera consulta gratuita</div>
+      <form>
+        <div class="form-grid-2">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+34 6XX XXX XXX"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+        <div class="form-group">
+          <label>Tratamiento de interés</label>
+          <select>
+            <option>Hidratación Facial</option>
+            <option>Radiofrecuencia Facial</option>
+            <option>Radiofrecuencia Corporal</option>
+            <option>Depilación Láser</option>
+            <option>Tratamiento Anticelulítico</option>
+            <option>Microblading</option>
+            <option>Masaje Reductor</option>
+            <option>No lo tengo claro — consulta gratuita</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje (opcional)</label><textarea placeholder="¿Tienes alguna consulta o preferencia horaria?"></textarea></div>
+        <button type="submit" class="booking-submit">Solicitar cita</button>
+      </form>
+    </div>
+    <div class="booking-note">También puedes escribirnos por WhatsApp · info@mdestetica.es · Retiro, Madrid</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>MD</span> Estética</div>
+  <div class="footer-copy">© 2026 MD Estética · Centro de Belleza Avanzada · Retiro, Madrid<br>Todos los derechos reservados</div>
+  <div class="footer-links">
+    <a href="#">Aviso Legal</a> · <a href="#">Privacidad</a><br>
+    <span style="color:rgba(201,168,76,0.5); font-size:0.75rem; margin-top:4px; display:block;">Demo profesional — diseño a medida desde 500€</span>
+  </div>
+</footer>
+
+</body>
+</html>
